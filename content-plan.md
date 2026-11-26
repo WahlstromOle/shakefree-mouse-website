@@ -27,7 +27,7 @@ An article dated in the future stays hidden until its date. Status: Planned → 
 | Mon 23 Nov 2026 | Keyguards: what they are and who they help | keyguard keyboard | Published | 2026-11-23-keyguard-keyboard.md |
 | Tue 24 Nov 2026 | Forearm and wrist supports for computer use | forearm support for computer | Published | 2026-11-24-forearm-support-for-computer.md |
 | Wed 25 Nov 2026 | Joysticks, rollers and other alternatives to a mouse | alternative mouse for disabilities | Published | 2026-11-25-mouse-alternatives.md |
-| Thu 26 Nov 2026 | What is a tremor? The main types of tremor explained (hub) | types of tremor | Drafted | 2026-11-26-types-of-tremor.md |
+| Thu 26 Nov 2026 | What is a tremor? The main types of tremor explained (hub) | types of tremor | Published | 2026-11-26-types-of-tremor.md |
 | Fri 27 Nov 2026 | Essential tremor: symptoms, causes and diagnosis | essential tremor | Drafted | 2026-11-27-essential-tremor.md |
 | Sat 28 Nov 2026 | Essential tremor or Parkinson's? How the tremors differ | essential tremor vs parkinson's | Drafted | 2026-11-28-essential-tremor-vs-parkinsons.md |
 | Sun 29 Nov 2026 | Resting tremor vs action tremor: what's the difference? | resting vs action tremor | Drafted | 2026-11-29-resting-vs-action-tremor.md |
