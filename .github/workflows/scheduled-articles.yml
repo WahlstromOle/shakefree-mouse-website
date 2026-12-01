@@ -1,15 +1,20 @@
 # Publishes articles on their date. The site is built by Cloudflare whenever something changes on main,
-# so every morning at 06:00 UTC (07:00 Swedish winter time, 08:00 summer time) this checks whether an
-# article is dated today and, if so, updates scheduled-publish.txt, which makes Cloudflare rebuild the site.
+# so this checks whether an article is dated today (Swedish time) and, if so, writes today's date into
+# scheduled-publish.txt, which makes Cloudflare rebuild the site.
+# GitHub often starts scheduled runs hours late, worst at the start of the hour, so it is set for
+# 05:23 UTC (06:23 Swedish winter time) with backup runs through the day. A run whose day has already
+# been published (scheduled-publish.txt starts with today's date) does nothing.
 name: Publish scheduled articles
 
 on:
   schedule:
-    - cron: "0 6 * * *"
+    - cron: "23 5,8,11,14,17,20 * * *"
   workflow_dispatch: # also lets you run it by hand from the Actions tab
 
 permissions:
   contents: write
+
+concurrency: publish
 
 jobs:
   publish:
@@ -19,8 +24,10 @@ jobs:
       - name: Rebuild the site if an article is dated today
         run: |
           today=$(TZ=Europe/Stockholm date +%F)
-          if grep -lE "^date: *['\"]?$today" src/content/blog/*.md; then
-            date -u +%FT%TZ > .github/scheduled-publish.txt
+          if grep -q "^$today" .github/scheduled-publish.txt 2>/dev/null; then
+            echo "Articles dated $today are already published."
+          elif grep -lE "^date: *['\"]?$today" src/content/blog/*.md; then
+            echo "$today published at $(date -u +%FT%TZ)" > .github/scheduled-publish.txt
             git config user.name "github-actions[bot]"
             git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
             git add .github/scheduled-publish.txt
