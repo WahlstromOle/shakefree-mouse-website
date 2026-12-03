@@ -34,7 +34,7 @@ An article dated in the future stays hidden until its date. Status: Planned → 
 | Mon 30 Nov 2026 | Why do my hands shake? Common harmless causes | why do my hands shake | Published | 2026-11-30-why-do-my-hands-shake.md |
 | Tue 1 Dec 2026 | Is essential tremor hereditary? | is essential tremor hereditary | Published | 2026-12-01-essential-tremor-hereditary.md |
 | Wed 2 Dec 2026 | When to see a doctor about a tremor | when to see a doctor about tremors | Published | 2026-12-02-when-to-see-doctor-tremor.md |
-| Thu 3 Dec 2026 | iPhone and Android settings for shaky hands (hub) | phone settings for hand tremors | Drafted | 2026-12-03-phone-settings-for-hand-tremors.md |
+| Thu 3 Dec 2026 | iPhone and Android settings for shaky hands (hub) | phone settings for hand tremors | Published | 2026-12-03-phone-settings-for-hand-tremors.md |
 | Fri 4 Dec 2026 | Gift ideas for someone with a hand tremor | gifts for someone with tremors | Drafted | 2026-12-04-gifts-for-someone-with-tremors.md |
 | Sat 5 Dec 2026 | iPhone Touch Accommodations explained | iphone touch accommodations | Drafted | 2026-12-05-iphone-touch-accommodations.md |
 | Sun 6 Dec 2026 | Android accessibility settings for shaky hands | android touch and hold delay | Drafted | 2026-12-06-android-accessibility-settings-tremor.md |
