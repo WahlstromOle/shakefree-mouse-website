@@ -28,9 +28,16 @@ An article dated in the future stays hidden until its date. Status: Planned → 
 | Tue 24 Nov 2026 | Forearm and wrist supports for computer use | forearm support for computer | Published | 2026-11-24-forearm-support-for-computer.md |
 | Wed 25 Nov 2026 | Joysticks, rollers and other alternatives to a mouse | alternative mouse for disabilities | Published | 2026-11-25-mouse-alternatives.md |
 | Thu 26 Nov 2026 | What is a tremor? The main types of tremor explained (hub) | types of tremor | Published | 2026-11-26-types-of-tremor.md |
-| Fri 27 Nov 2026 | Essential tremor: symptoms, causes and diagnosis | essential tremor | Drafted | 2026-11-27-essential-tremor.md |
-| Sat 28 Nov 2026 | Essential tremor or Parkinson's? How the tremors differ | essential tremor vs parkinson's | Drafted | 2026-11-28-essential-tremor-vs-parkinsons.md |
-| Sun 29 Nov 2026 | Resting tremor vs action tremor: what's the difference? | resting vs action tremor | Drafted | 2026-11-29-resting-vs-action-tremor.md |
-| Mon 30 Nov 2026 | Why do my hands shake? Common harmless causes | why do my hands shake | Drafted | 2026-11-30-why-do-my-hands-shake.md |
-| Tue 1 Dec 2026 | Is essential tremor hereditary? | is essential tremor hereditary | Drafted | 2026-12-01-essential-tremor-hereditary.md |
-| Wed 2 Dec 2026 | When to see a doctor about a tremor | when to see a doctor about tremors | Drafted | 2026-12-02-when-to-see-doctor-tremor.md |
+| Fri 27 Nov 2026 | Essential tremor: symptoms, causes and diagnosis | essential tremor | Published | 2026-11-27-essential-tremor.md |
+| Sat 28 Nov 2026 | Essential tremor or Parkinson's? How the tremors differ | essential tremor vs parkinson's | Published | 2026-11-28-essential-tremor-vs-parkinsons.md |
+| Sun 29 Nov 2026 | Resting tremor vs action tremor: what's the difference? | resting vs action tremor | Published | 2026-11-29-resting-vs-action-tremor.md |
+| Mon 30 Nov 2026 | Why do my hands shake? Common harmless causes | why do my hands shake | Published | 2026-11-30-why-do-my-hands-shake.md |
+| Tue 1 Dec 2026 | Is essential tremor hereditary? | is essential tremor hereditary | Published | 2026-12-01-essential-tremor-hereditary.md |
+| Wed 2 Dec 2026 | When to see a doctor about a tremor | when to see a doctor about tremors | Published | 2026-12-02-when-to-see-doctor-tremor.md |
+| Thu 3 Dec 2026 | iPhone and Android settings for shaky hands (hub) | phone settings for hand tremors | Drafted | 2026-12-03-phone-settings-for-hand-tremors.md |
+| Fri 4 Dec 2026 | Gift ideas for someone with a hand tremor | gifts for someone with tremors | Drafted | 2026-12-04-gifts-for-someone-with-tremors.md |
+| Sat 5 Dec 2026 | iPhone Touch Accommodations explained | iphone touch accommodations | Drafted | 2026-12-05-iphone-touch-accommodations.md |
+| Sun 6 Dec 2026 | Android accessibility settings for shaky hands | android touch and hold delay | Drafted | 2026-12-06-android-accessibility-settings-tremor.md |
+| Mon 7 Dec 2026 | Texting with a tremor: dictation and voice messages | texting with tremor | Drafted | 2026-12-07-texting-with-tremor.md |
+| Tue 8 Dec 2026 | Phone grips, stands and holders that help | phone holder for tremors | Drafted | 2026-12-08-phone-holder-for-tremors.md |
+| Wed 9 Dec 2026 | Using a tablet with a hand tremor | tablet for tremors | Drafted | 2026-12-09-tablet-for-tremors.md |
