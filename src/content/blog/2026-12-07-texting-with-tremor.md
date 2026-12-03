@@ -126,7 +126,6 @@ These tips are about making a phone easier to use; they aren't medical advice. I
 - [Ask Siri on iPhone](https://support.apple.com/guide/iphone/iph83aad8922/ios) (Apple iPhone User Guide)
 - [Announce calls and notifications with Siri](https://support.apple.com/guide/iphone/iph838fd6fd4/ios) (Apple iPhone User Guide)
 - [Type with your voice](https://support.google.com/gboard/answer/2781851) (Gboard Help)
-- [Use advanced voice typing features](https://support.google.com/gboard/answer/11197787) (Gboard Help)
 - [WhatsApp gives one of its best features a massive upgrade](https://www.techradar.com/news/whatsapp-gives-one-of-its-best-features-a-massive-upgrade) (TechRadar)
 - [Parkinson's and technology](https://abilitynet.org.uk/factsheets/parkinsons-and-technology) (AbilityNet factsheet)
 - [Using computers and the internet](https://www.parkinsons.org.uk/sites/default/files/2018-10/FS60%20Using%20computers%20and%20the%20internet_WEB.pdf) (Parkinson's UK information sheet, PDF)
