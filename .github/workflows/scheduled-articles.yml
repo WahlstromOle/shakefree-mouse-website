@@ -1,9 +1,9 @@
 # Publishes articles on their date. The site is built by Cloudflare whenever something changes on main,
-# so this checks whether an article is dated today (Swedish time) and, if so, writes today's date into
-# scheduled-publish.txt, which makes Cloudflare rebuild the site.
-# GitHub often starts scheduled runs hours late, worst at the start of the hour, so it is set for
-# 05:23 UTC (06:23 Swedish winter time) with backup runs through the day. A run whose day has already
-# been published (scheduled-publish.txt starts with today's date) does nothing.
+# so this finds the newest article dated today or earlier (Swedish time) and, if it is newer than the
+# date in scheduled-publish.txt, writes that date there, which makes Cloudflare rebuild the site.
+# GitHub often starts scheduled runs hours late or skips them, worst at the start of the hour, so it is
+# set for 05:23 UTC (06:23 Swedish winter time) with backup runs through the day; a later run also
+# catches up on a day whose runs were all skipped. Once published, the remaining runs do nothing.
 name: Publish scheduled articles
 
 on:
@@ -21,18 +21,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Rebuild the site if an article is dated today
+      - name: Rebuild the site if an article has become due
         run: |
           today=$(TZ=Europe/Stockholm date +%F)
-          if grep -q "^$today" .github/scheduled-publish.txt 2>/dev/null; then
-            echo "Articles dated $today are already published."
-          elif grep -lE "^date: *['\"]?$today" src/content/blog/*.md; then
-            echo "$today published at $(date -u +%FT%TZ)" > .github/scheduled-publish.txt
+          due=$(grep -hoE "^date: *['\"]?[0-9]{4}-[0-9]{2}-[0-9]{2}" src/content/blog/*.md | grep -oE "[0-9-]{10}" | sort -u | awk -v t="$today" '$0 <= t' | tail -n 1)
+          done=$(cut -c1-10 .github/scheduled-publish.txt 2>/dev/null)
+          if [[ -z "$due" || ! "$due" > "$done" ]]; then
+            echo "Nothing new to publish (newest due article: ${due:-none}, last published: ${done:-none})."
+          else
+            echo "$due published at $(date -u +%FT%TZ)" > .github/scheduled-publish.txt
             git config user.name "github-actions[bot]"
             git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
             git add .github/scheduled-publish.txt
-            git commit -m "Publish articles dated $today"
+            git commit -m "Publish articles dated $due"
             git push
-          else
-            echo "No article is dated $today, nothing to publish."
           fi
