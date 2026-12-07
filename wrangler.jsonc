@@ -1,10 +1,12 @@
-// Cloudflare: publish the finished pages Astro builds into dist/ as a plain static site
-// (no server code). /blog serves blog.html, and so on, so every address stays the same.
+// Cloudflare: publish the finished pages Astro builds into dist/ as a plain static site. /blog serves blog.html,
+// and so on, so every address stays the same. The only server code is worker/activate.js, for /api/activate.
 {
   "name": "shakefreemouse",
   "compatibility_date": "2026-10-01",
+  "main": "./worker/activate.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none"
   }

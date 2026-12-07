@@ -1,13 +1,18 @@
 ---
 import Base from "../layouts/Base.astro";
-import { STORE, BUY } from "../links";
+import { STORE } from "../links";
 ---
 <Base title="Activate ShakeFree Mouse" mainClass="wrap narrow prose">
 <Fragment slot="head-meta">
-<!-- The licence key is in this page's address: never let it leave the browser (no analytics, no outside files, no referrer). -->
+<!-- This page shows the licence key, and arrives with purchase details in its address: no analytics, no outside files, no referrer. -->
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 </Fragment>
+  <div id="loading" hidden>
+    <h1>Thank you! Getting your key…</h1>
+    <p class="lead" role="status">This only takes a moment.</p>
+  </div>
+
   <div id="has-key" hidden>
     <h1>Thank you! Let’s activate ShakeFree Mouse</h1>
     <p class="lead">If ShakeFree Mouse is installed, it opens and activates by itself. If your browser asks “Open ShakeFree Mouse?”, click <strong>Open</strong>.</p>
@@ -43,54 +48,96 @@ import { STORE, BUY } from "../links";
       </div>
       <ol class="steps">
         <li>Install ShakeFree Mouse from Microsoft Store.</li>
-        <li>Come back to this page and click <strong>Open ShakeFree Mouse</strong>, or click <strong>Activate</strong> in your receipt email again. The app opens and activates by itself.</li>
-        <li>Or open the app, click <strong>Enter key</strong> and paste your key.</li>
+        <li>Come back to this page and click <strong>Open ShakeFree Mouse</strong>. The app opens and activates by itself.</li>
+        <li>Closed this page? Copy the key from your purchase email, open the app, click <strong>Enter key</strong>, then <strong>Paste</strong> and <strong>Activate</strong>.</li>
       </ol>
     </div>
 
-    <p class="muted">Your key is also in your receipt email, so you can activate any time later. It works on up to 3 PCs.</p>
+    <p class="muted">Your key is also in your purchase email, so you can activate any time later. It works on up to 3 PCs.</p>
   </div>
 
   <div id="no-key" hidden>
-    <h1>No key found</h1>
-    <p class="lead">This page didn’t receive a licence key.</p>
-    <p>Please open your receipt email from Lemon Squeezy and click <strong>Activate</strong> there, or copy the key from the email into ShakeFree Mouse: open it from the tray, click <strong>Enter key</strong>, then <strong>Activate</strong>.</p>
+    <h1>Your key is in your email</h1>
+    <p class="lead">We couldn’t show your key on this page, but it’s in the email you got after buying.</p>
+    <div class="card">
+      <ol class="steps">
+        <li>Open the purchase email and copy the key. It starts with <strong>sk_</strong></li>
+        <li>Open ShakeFree Mouse from the tray by the clock (click the <strong>^</strong> arrow if you can’t see it).</li>
+        <li>Click <strong>Enter key</strong>, then <strong>Paste</strong>.</li>
+        <li>Click <strong>Activate</strong>.</li>
+      </ol>
+      <div class="buttons" id="retry-box" hidden>
+        <button class="button secondary" id="retry" type="button">Try again</button>
+      </div>
+    </div>
     <p>Don’t have the app yet? <a href={STORE}>Download it free from Microsoft Store</a> first.</p>
-    <p>Can’t find the email? <a href="/support">Contact us</a> and we’ll help.</p>
+    <p>Can’t find the email? Look in your spam folder, or <a href="/support">contact us</a> and we’ll help.</p>
+  </div>
+
+  <div id="updated" hidden>
+    <h1>Your payment details are updated</h1>
+    <p class="lead">There’s nothing more to do. ShakeFree Mouse keeps working as before.</p>
   </div>
 <Fragment slot="end">
 <script is:inline>
 (function () {
-  var key = (new URLSearchParams(location.search).get("key") || "").trim();
-  if (!key) { document.getElementById("no-key").hidden = false; return; }
+  var query = location.search, details = new URLSearchParams(query), key = (history.state && history.state.key) || "";
+  function show(id) {
+    ["loading", "has-key", "no-key", "updated"].forEach(function (x) { document.getElementById(x).hidden = x !== id; });
+  }
+  // Take the purchase details (or the key) out of the address bar. The key stays with this tab, so reloading the page still shows it.
+  function remember() { history.replaceState({ key: key }, "", location.pathname); }
 
-  var appLink = "shakefree://activate?key=" + encodeURIComponent(key);
-  document.getElementById("has-key").hidden = false;
-  document.getElementById("key").textContent = key;
+  if (details.has("signature")) {
+    // From the Freemius checkout: the key isn't in the address, so ask our own server for it (worker/activate.js)
+    key = "";
+    remember();
+    if (details.get("action") === "payment_method_update") return show("updated");
+    document.getElementById("retry").addEventListener("click", fetchKey);
+    document.getElementById("retry-box").hidden = false;
+    fetchKey();
+  } else if (details.get("key")) {
+    key = details.get("key").trim();
+    remember();
+    ready(true);
+  } else if (key) ready(false);
+  else show("no-key");
 
-  var open = document.getElementById("open");
-  open.href = appLink;
+  function fetchKey() {
+    show("loading");
+    fetch("/api/activate", { method: "POST", body: query })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (r) { key = r.key; remember(); ready(true); })
+      .catch(function () { show("no-key"); });
+  }
 
-  var status = document.getElementById("status");
-  document.getElementById("copy").addEventListener("click", function () {
-    function done() { status.textContent = "✓ Copied. Now open ShakeFree Mouse and click Enter key."; }
-    function fallback() {
-      var box = document.createElement("textarea");
-      box.value = key;
-      document.body.appendChild(box);
-      box.select();
-      var ok = false;
-      try { ok = document.execCommand("copy"); } catch (e) {}
-      document.body.removeChild(box);
-      status.textContent = ok ? "" : "Couldn’t copy. Please select the key above and copy it.";
-      if (ok) done();
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(key).then(done, fallback);
-    else fallback();
-  });
+  function ready(openNow) {
+    var appLink = "shakefree://activate?key=" + encodeURIComponent(key);
+    show("has-key");
+    document.getElementById("key").textContent = key;
+    document.getElementById("open").href = appLink;
 
-  // Try to open the app straight away.
-  location.href = appLink;
+    var status = document.getElementById("status");
+    document.getElementById("copy").addEventListener("click", function () {
+      function done() { status.textContent = "✓ Copied. Now open ShakeFree Mouse and click Enter key."; }
+      function fallback() {
+        var box = document.createElement("textarea");
+        box.value = key;
+        document.body.appendChild(box);
+        box.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(box);
+        status.textContent = ok ? "" : "Couldn’t copy. Please select the key above and copy it.";
+        if (ok) done();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(key).then(done, fallback);
+      else fallback();
+    });
+
+    // Try to open the app straight away (the browser may block this, so the Open button stays).
+    if (openNow) location.href = appLink;
+  }
 })();
 </script>
 </Fragment>
