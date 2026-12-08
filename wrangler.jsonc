@@ -4,6 +4,7 @@
   "name": "shakefreemouse",
   "compatibility_date": "2026-10-01",
   "main": "./worker/activate.js",
+  "keep_vars": true, // publishing must not delete variables added in the Cloudflare dashboard (FREEMIUS_API_TOKEN once went missing)
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
