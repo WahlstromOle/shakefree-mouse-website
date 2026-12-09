@@ -13,7 +13,7 @@ The website for ShakeFree Mouse, at https://shakefreemouse.com. Built with [Astr
 | `src/pages/terms.astro` | `/terms` | Terms & refunds (no refunds, because of the free trial) |
 | `src/pages/blog.astro` | `/blog` | "Start here" (featured articles), then a shelf per topic with its 4 newest guides; filled in by itself |
 | `src/pages/topics/[topic].astro` | `/topics/<id>` | One page per topic listing all its guides (only topics that have articles) |
-| `src/topics.ts` | | The four topics: Computer setup, Tools and devices, About tremor, Everyday life |
+| `src/topics.ts` | | The four topics: Computer and phone setup, Tools and devices, About tremor, Everyday life |
 | `src/content/blog/*.md` | `/<file name without the date>` | The articles, one Markdown file each, named `YYYY-MM-DD-name.md` so they sort by date |
 | `src/pages/[slug].astro` | | The page layout every article uses (topic link, photo, text, Download/Buy box, Related guides) |
 | `src/pages/sitemap.xml.ts` | `/sitemap.xml` | The page list for search engines; articles are added by themselves |

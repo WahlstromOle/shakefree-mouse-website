@@ -3,8 +3,8 @@
 export const TOPICS = [
   {
     id: "computer-setup",
-    name: "Computer setup",
-    intro: "Windows settings, shortcuts and small changes that make a computer easier to use with shaky hands.",
+    name: "Computer and phone setup",
+    intro: "Settings, shortcuts and small changes that make a computer or phone easier to use with shaky hands.",
   },
   {
     id: "tools-and-devices",
