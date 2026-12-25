@@ -35,9 +35,16 @@ An article dated in the future stays hidden until its date. Status: Planned → 
 | Tue 1 Dec 2026 | Is essential tremor hereditary? | is essential tremor hereditary | Published | 2026-12-01-essential-tremor-hereditary.md |
 | Wed 2 Dec 2026 | When to see a doctor about a tremor | when to see a doctor about tremors | Published | 2026-12-02-when-to-see-doctor-tremor.md |
 | Thu 3 Dec 2026 | iPhone and Android settings for shaky hands (hub) | phone settings for hand tremors | Published | 2026-12-03-phone-settings-for-hand-tremors.md |
-| Fri 4 Dec 2026 | Gift ideas for someone with a hand tremor | gifts for someone with tremors | Drafted | 2026-12-04-gifts-for-someone-with-tremors.md |
-| Sat 5 Dec 2026 | iPhone Touch Accommodations explained | iphone touch accommodations | Drafted | 2026-12-05-iphone-touch-accommodations.md |
-| Sun 6 Dec 2026 | Android accessibility settings for shaky hands | android touch and hold delay | Drafted | 2026-12-06-android-accessibility-settings-tremor.md |
-| Mon 7 Dec 2026 | Texting with a tremor: dictation and voice messages | texting with tremor | Drafted | 2026-12-07-texting-with-tremor.md |
-| Tue 8 Dec 2026 | Phone grips, stands and holders that help | phone holder for tremors | Drafted | 2026-12-08-phone-holder-for-tremors.md |
-| Wed 9 Dec 2026 | Using a tablet with a hand tremor | tablet for tremors | Drafted | 2026-12-09-tablet-for-tremors.md |
+| Fri 4 Dec 2026 | Gift ideas for someone with a hand tremor | gifts for someone with tremors | Published | 2026-12-04-gifts-for-someone-with-tremors.md |
+| Sat 5 Dec 2026 | iPhone Touch Accommodations explained | iphone touch accommodations | Published | 2026-12-05-iphone-touch-accommodations.md |
+| Sun 6 Dec 2026 | Android accessibility settings for shaky hands | android touch and hold delay | Published | 2026-12-06-android-accessibility-settings-tremor.md |
+| Mon 7 Dec 2026 | Texting with a tremor: dictation and voice messages | texting with tremor | Published | 2026-12-07-texting-with-tremor.md |
+| Tue 8 Dec 2026 | Phone grips, stands and holders that help | phone holder for tremors | Published | 2026-12-08-phone-holder-for-tremors.md |
+| Wed 9 Dec 2026 | Using a tablet with a hand tremor | tablet for tremors | Published | 2026-12-09-tablet-for-tremors.md |
+| Sat 26 Dec 2026 | Voice Access in Windows 11: control your PC by voice | voice access windows 11 | Drafted | 2026-12-26-voice-access-windows-11.md |
+| Sun 27 Dec 2026 | Voice Access commands: a printable cheat sheet | voice access commands | Drafted | 2026-12-27-voice-access-commands.md |
+| Mon 28 Dec 2026 | Eye control on Windows: is it for you? | eye control windows | Drafted | 2026-12-28-eye-control-windows.md |
+| Tue 29 Dec 2026 | Head mouse and camera mouse options | head mouse for computer | Drafted | 2026-12-29-head-mouse-for-computer.md |
+| Wed 30 Dec 2026 | Switch access: an introduction | switch access computer | Drafted | 2026-12-30-switch-access-computer.md |
+| Thu 31 Dec 2026 | Voice assistants for everyday tasks | voice assistant for disabled | Drafted | 2026-12-31-voice-assistants-everyday-tasks.md |
+| Fri 1 Jan 2027 | Stylus and pen tablets with a tremor | stylus for tremors | Drafted | 2027-01-01-stylus-for-tremors.md |
