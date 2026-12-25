@@ -28,7 +28,7 @@ It may not suit you if your tremor also affects your head. NINDS notes that esse
 
 These programs watch your face through a webcam and move the pointer to match.
 
-- **Camera Mouse** is a free Windows program from Boston College. It needs only a webcam and has no ads or registration. It was made to help people with disabilities use computers.
+- **Camera Mouse** is a free Windows program from Boston College. It needs only a webcam and has no ads or registration. It was made to help people with disabilities use computers. Its official website wasn't available when we checked in December 2026. If you can't reach it, try one of the other options here rather than downloading it from an unofficial site.
 - **Project Gameface** is free, open-source software from Google that moves the pointer with your head and lets you click with facial gestures, using a standard webcam. It was first designed with a gamer in mind, but it controls the ordinary Windows pointer.
 
 There are other free programs too. Whichever you try, download it only from its official website or a trusted app store.
@@ -90,7 +90,7 @@ A head mouse is a way to use the computer, not a treatment. If you notice shakin
 
 ## Sources
 
-- [Camera Mouse](http://www.cameramouse.org/) (Boston College)
+- [BC's Camera Mouse assistive technology tops 3 million downloads](https://www.bc.edu/content/bc-web/bcnews/science-tech-and-health/technology/camera-mouse-boston-college.html) (Boston College)
 - [Introducing Project Gameface: a hands-free, AI-powered gaming mouse](https://blog.google/technology/ai/google-project-gameface/) (Google)
 - [Move the pointer using head pointer on Mac](https://support.apple.com/guide/mac-help/mchlb2d4782b/mac) (Apple Support)
 - [Change Pointer Control settings for accessibility on Mac](https://support.apple.com/guide/mac-help/unac899/mac) (Apple Support)
